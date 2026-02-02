@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTAGONIST CLOTHING - Urban Fashion Brand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #000;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b') center/cover;
+            background-blend-mode: overlay;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ffd700;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .cta-btn:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .section-subtitle {
+            color: #777;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .product-card p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #000;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 2px solid #000;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #000;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .testimonials {
+            background: #f9f9f9;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .testimonial p {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        .contact-section {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-box {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .contact-box p {
+            color: #666;
+        }
+
+        footer {
+            background: #000;
+            color: #aaa;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 15px;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER & NAVIGATION -->
+<header>
+    <h1>PROTAGONIST</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#featured">Shop</a>
+        <a href="">About</a>
+        <a href="0532719684">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div style="z-index: 10;">
+        <h2>DEFINE YOUR STYLE</h2>
+        <p>Premium Urban Fashion for the Modern Individual</p>
+        <a href="#featured" class="cta-btn">SHOP NOW</a>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS SECTION -->
+<section class="section" id="featured">
+    <h2>FEATURED COLLECTION</h2>
+    <p class="section-subtitle">Curated pieces for the fashion-forward</p>
+    <div class="products">
+
+        <div class="product-card">
+            <img src="https://example.com/image1.jpg" alt="Signature T-Shirt">
+            <div class="product-info">
+                <h3>Signature Tee</h3>
+                <p class="price">GHS 200.00</p>
+                <p>Premium cotton comfort with modern design</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-29 at 10.51.30 PM.jpeg" alt="Signature T-Shirt">
+            <div class="product-info">
+                <h3>Beanie </h3>
+                <p class="price">GHS 100.00</p>
+                <p>Premium cotton comfort with modern design</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-28 at 2.48.18 PM (1).jpeg" alt="Street Hoodie">
+            <div class="product-info">
+                <h3>long sleeves</h3>
+                <p class="price">GHS 59.99</p>
+                <p>Comfortable and stylish for everyday wear</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-28 at 2.48.18 PM (2).jpeg" alt="Urban Jacket">
+            <div class="product-info">
+                <h3>Short Sleeves</h3>
+                <p class="price">GHS 200.00</p>
+                <p>Sleek design meets versatile functionality</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-28 at 2.48.19 PM.jpeg" alt="Classic Jeans">
+            <div class="product-info">
+                <h3>Classic Denim</h3>
+                <p class="price">GHA 64.99</p>
+                <p>Timeless style with perfect fit</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-28 at 2.48.16 PM.jpeg" alt="Track Pants">
+            <div class="product-info">
+                <h3>Track Pants</h3>
+                <p class="price">GHA 49.99</p>
+                <p>Street-ready and supremely comfortable</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="c:\Users\bawa\Pictures\Camera Roll\WhatsApp Image 2026-01-28 at 2.48.21 PM (1).jpeg" alt="Snapback Cap">
+            <div class="product-info">
+                <h3><T-Shirt></T-Shirt></h3>
+                <p class="price">$24.99</p>
+                <p>Complete your look with this iconic piece</p>
+                <a href="#" class="btn">Add to Cart</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about" style="background: #fff;">
+    <h2>ABOUT PROTAGONIST</h2>
+    <p class="section-subtitle">Our Story & Mission</p>
+    <div class="about-content">
+        <p>
+            PROTAGONIST is more than a clothing brand—it's a movement. We believe fashion is a form of self-expression and a powerful tool for confidence. Since day one, our mission has been to create premium, high-quality apparel that speaks to the bold, the creative, and the individualistic.
+        </p>
+        <p>
+            Every piece in our collection is carefully designed and crafted with attention to detail. We use sustainable materials and ethical manufacturing practices because we care about both our customers and the planet. Whether you're hitting the streets, heading to work, or just living your best life, PROTAGONIST clothing is there to help you define your style.
+        </p>
+        <p>
+            Join our community of trendsetters, creators, and style enthusiasts. Because at PROTAGONIST, you're not just buying clothes—you're joining a movement.
+        </p>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="section" style="background: #f5f5f5;">
+    <h2>WHAT OUR CUSTOMERS SAY</h2>
+    <p class="section-subtitle">Real stories from real people</p>
+    <div class="testimonials">
+        <div class="testimonial">
+            <p>"The quality is unmatched. I've been a customer for months and every piece is exactly what I expected. Highly recommend!"</p>
+            <p class="testimonial-author">- Marcus T.</p>
+        </div>
+        <div class="testimonial">
+            <p>"PROTAGONIST gets it. Their designs are fresh and modern without being over the top. Perfect for my lifestyle."</p>
+            <p class="testimonial-author">- Sarah J.</p>
+        </div>
+        <div class="testimonial">
+            <p>"Best clothing brand I've found. The fit is perfect, the material is premium, and the style is absolutely fire."</p>
+            <b>With faith,you can dig a well with a needle.</b>
+            <p class="testimonial-author">- Alex K.</p>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter">
+    <h2>STAY IN THE LOOP</h2>
+    <p>Get exclusive offers, new arrivals, and style tips delivered to your inbox</p>
+    <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">SUBSCRIBE</button>
+    </form>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section contact-section" id="contact">
+    <h2>GET IN TOUCH</h2>
+    <p class="section-subtitle">We'd love to hear from you</p>
+    <div class="contact-grid">
+        <div class="contact-box">
+            <h3>📧 Email</h3>
+            <p>@ansah0452@gmail.com</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>📱 Phone</h3>
+            <p>+233 24 123 4567</p>
+        </div>
+        <div class="contact-box">
+            <h3>📍 Location</h3>
+            <p>KUMASI-KNUST CAMPUS</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 PROTAGONIST CLOTHING. All rights reserved.</p>
+    <p>Premium Urban Fashion | Designed for Individuality</p>
+    <div class="social-links">
+        <a href="https://www.instagram.com/lebronjames_456?igsh=MW80MzRueDFub3BuNA==">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+    </div>
+</footer>
+
+</body>
+</html>
+
+
